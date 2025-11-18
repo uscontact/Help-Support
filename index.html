@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>সাহায্য ও সহায়তা কেন্দ্র | Help & Support</title>
+    <style>
+        /* --- CSS Styles --- */
+        :root {
+            --primary-color: #4a90e2;
+            --secondary-color: #f5f7fa;
+            --text-color: #333;
+            --bg-color: #fff;
+            --border-radius: 8px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--secondary-color);
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+
+        /* Header Section */
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 60px 20px;
+            text-align: center;
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        header p {
+            font-size: 1.1rem;
+            margin-bottom: 30px;
+            opacity: 0.9;
+        }
+
+        .search-container {
+            max-width: 600px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 15px 20px;
+            border-radius: 30px;
+            border: none;
+            font-size: 1rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            outline: none;
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 1000px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        /* FAQ Section */
+        .faq-section {
+            background: var(--bg-color);
+            padding: 30px;
+            border-radius: var(--border-radius);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            margin-bottom: 40px;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 30px;
+            color: #444;
+        }
+
+        .accordion {
+            border-bottom: 1px solid #eee;
+        }
+
+        .accordion-btn {
+            background-color: transparent;
+            color: var(--text-color);
+            cursor: pointer;
+            padding: 18px;
+            width: 100%;
+            border: none;
+            text-align: left;
+            outline: none;
+            font-size: 1.1rem;
+            font-weight: 600;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: background-color 0.3s;
+        }
+
+        .accordion-btn:hover {
+            background-color: #f9f9f9;
+        }
+
+        .accordion-btn.active {
+            color: var(--primary-color);
+        }
+
+        .accordion-btn::after {
+            content: '+';
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #888;
+        }
+
+        .accordion-btn.active::after {
+            content: '-';
+        }
+
+        .panel {
+            padding: 0 18px;
+            background-color: white;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out;
+            color: #555;
+        }
+
+        .panel p {
+            padding: 15px 0;
+        }
+
+        /* Contact Section */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .contact-card {
+            background: var(--bg-color);
+            padding: 30px;
+            text-align: center;
+            border-radius: var(--border-radius);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            transition: transform 0.3s;
+        }
+
+        .contact-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .icon {
+            font-size: 2rem;
+            margin-bottom: 15px;
+            color: var(--primary-color);
+        }
+
+        .contact-btn {
+            display: inline-block;
+            margin-top: 15px;
+            padding: 10px 20px;
+            background-color: var(--primary-color);
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            font-size: 0.9rem;
+        }
+
+        .contact-btn:hover {
+            background-color: #357abd;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 20px;
+            color: #777;
+            font-size: 0.9rem;
+            margin-top: 40px;
+        }
+
+        /* Responsive */
+        @media (max-width: 600px) {
+            header h1 { font-size: 2rem; }
+            .accordion-btn { font-size: 1rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>সাহায্য ও সহায়তা কেন্দ্র</h1>
+        <p>আপনার কি সাহায্য প্রয়োজন? আমরা এখানে আছি।</p>
+        <div class="search-container">
+            <input type="text" id="searchInput" class="search-input" placeholder="কীভাবে আমরা সাহায্য করতে পারি? (যেমন: পাসওয়ার্ড, পেমেন্ট)...">
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="faq-section">
+            <h2 class="section-title">সাধারণ জিজ্ঞাসা (FAQ)</h2>
+            
+            <div id="faqList">
+                <div class="accordion-item">
+                    <button class="accordion-btn">আমি কীভাবে আমার পাসওয়ার্ড রিসেট করব?</button>
+                    <div class="panel">
+                        <p>লগইন পেজে যান এবং "পাসওয়ার্ড ভুলে গেছি" বা "Forgot Password" লিঙ্কে ক্লিক করুন। আপনার ইমেল দিলে আমরা একটি রিসেট লিঙ্ক পাঠাব।</p>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <button class="accordion-btn">রিফান্ড পলিসি কি?</button>
+                    <div class="panel">
+                        <p>পণ্য কেনার ৭ দিনের মধ্যে আপনি রিফান্ডের জন্য আবেদন করতে পারেন যদি পণ্যটিতে কোনো ত্রুটি থাকে।</p>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <button class="accordion-btn">আমি কীভাবে অর্ডার ট্র্যাক করব?</button>
+                    <div class="panel">
+                        <p>আপনার প্রোফাইলে যান এবং "My Orders" সেকশনে ক্লিক করুন। সেখানে আপনি প্রতিটি অর্ডারের বর্তমান অবস্থা দেখতে পাবেন।</p>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <button class="accordion-btn">পেমেন্ট মেথড পরিবর্তন করা যাবে কি?</button>
+                    <div class="panel">
+                        <p>অর্ডার কনফার্ম করার আগে আপনি পেমেন্ট মেথড পরিবর্তন করতে পারবেন। অর্ডার প্লেস করার পর এটি পরিবর্তন করা সম্ভব নয়।</p>
+                    </div>
+                </div>
+            </div>
+            <p id="noResult" style="text-align:center; display:none; color:red; padding-top:20px;">দুঃখিত, কোনো ফলাফল পাওয়া যায়নি।</p>
+        </div>
+
+        <h2 class="section-title">সরাসরি যোগাযোগ করুন</h2>
+        <div class="contact-grid">
+            <div class="contact-card">
+                <div class="icon">📧</div>
+                <h3>ইমেল সাপোর্ট</h3>
+                <p>আমাদের টিমের সাথে ইমেলের মাধ্যমে কথা বলুন।</p>
+                <a href="mailto:support@example.com" class="contact-btn">ইমেল পাঠান</a>
+            </div>
+            <div class="contact-card">
+                <div class="icon">📞</div>
+                <h3>ফোন সাপোর্ট</h3>
+                <p>সকাল ১০টা থেকে সন্ধ্যা ৬টা পর্যন্ত কল করুন।</p>
+                <a href="tel:+880123456789" class="contact-btn">কল করুন</a>
+            </div>
+            <div class="contact-card">
+                <div class="icon">💬</div>
+                <h3>লাইভ চ্যাট</h3>
+                <p>তাৎক্ষণিক সমাধানের জন্য চ্যাট করুন।</p>
+                <a href="#" class="contact-btn">চ্যাট শুরু করুন</a>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        &copy; ২০২৪ আপনার কোম্পানির নাম। সর্বস্বত্ব সংরক্ষিত।
+    </footer>
+
+    <script>
+        /* --- JavaScript Logic --- */
+
+        // Accordion Functionality
+        const acc = document.getElementsByClassName("accordion-btn");
+        
+        for (let i = 0; i < acc.length; i++) {
+            acc[i].addEventListener("click", function() {
+                // Toggle active class
+                this.classList.toggle("active");
+
+                // Toggle panel visibility with smooth animation
+                const panel = this.nextElementSibling;
+                if (panel.style.maxHeight) {
+                    panel.style.maxHeight = null;
+                } else {
+                    panel.style.maxHeight = panel.scrollHeight + "px";
+                }
+            });
+        }
+
+        // Search Functionality
+        const searchInput = document.getElementById('searchInput');
+        const faqList = document.getElementById('faqList');
+        const faqItems = document.getElementsByClassName('accordion-item');
+        const noResult = document.getElementById('noResult');
+
+        searchInput.addEventListener('keyup', function() {
+            const filter = searchInput.value.toLowerCase();
+            let hasVisibleItems = false;
+
+            for (let i = 0; i < faqItems.length; i++) {
+                const button = faqItems[i].getElementsByTagName("button")[0];
+                const textValue = button.textContent || button.innerText;
+
+                if (textValue.toLowerCase().indexOf(filter) > -1) {
+                    faqItems[i].style.display = "";
+                    hasVisibleItems = true;
+                } else {
+                    faqItems[i].style.display = "none";
+                }
+            }
+
+            // Show/Hide 'No Result' message
+            if (hasVisibleItems) {
+                noResult.style.display = "none";
+            } else {
+                noResult.style.display = "block";
+            }
+        });
+    </script>
+
+</body>
+</html>
