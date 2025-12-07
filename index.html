@@ -1,323 +1,349 @@
 <!DOCTYPE html>
-<html lang="bn">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>সাহায্য ও সহায়তা কেন্দ্র | Help & Support</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Premium Support Center</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
     <style>
-        /* --- CSS Styles --- */
-        :root {
-            --primary-color: #4a90e2;
-            --secondary-color: #f5f7fa;
-            --text-color: #333;
-            --bg-color: #fff;
-            --border-radius: 8px;
+        /* --- PREMIUM CSS STYLING --- */
+        
+        * {
+            -webkit-tap-highlight-color: transparent;
+            outline: none;
+            box-sizing: border-box;
+            user-select: none;
         }
 
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        :root {
+            --primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --glass-bg: rgba(255, 255, 255, 0.95);
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
         }
 
         body {
-            background-color: var(--secondary-color);
-            color: var(--text-color);
-            line-height: 1.6;
+            font-family: 'Poppins', sans-serif;
+            background: var(--primary-gradient);
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
         }
 
-        /* Header Section */
-        header {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
-            padding: 60px 20px;
-            text-align: center;
-        }
-
-        header h1 {
-            font-size: 2.5rem;
-            margin-bottom: 10px;
-        }
-
-        header p {
-            font-size: 1.1rem;
-            margin-bottom: 30px;
-            opacity: 0.9;
-        }
-
-        .search-container {
-            max-width: 600px;
-            margin: 0 auto;
-            position: relative;
-        }
-
-        .search-input {
-            width: 100%;
-            padding: 15px 20px;
-            border-radius: 30px;
-            border: none;
-            font-size: 1rem;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
-            outline: none;
+        input {
+            user-select: text;
         }
 
         /* Main Container */
         .container {
-            max-width: 1000px;
-            margin: 40px auto;
-            padding: 0 20px;
-        }
-
-        /* FAQ Section */
-        .faq-section {
-            background: var(--bg-color);
-            padding: 30px;
-            border-radius: var(--border-radius);
-            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
-            margin-bottom: 40px;
-        }
-
-        .section-title {
+            position: relative;
             text-align: center;
-            margin-bottom: 30px;
-            color: #444;
-        }
-
-        .accordion {
-            border-bottom: 1px solid #eee;
-        }
-
-        .accordion-btn {
-            background-color: transparent;
-            color: var(--text-color);
-            cursor: pointer;
-            padding: 18px;
             width: 100%;
+        }
+
+        /* --- Main Help Button --- */
+        .main-btn {
+            background: white;
+            color: #764ba2;
             border: none;
-            text-align: left;
-            outline: none;
-            font-size: 1.1rem;
+            padding: 18px 40px;
+            font-size: 18px;
             font-weight: 600;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 0 20px rgba(0,0,0,0.2);
+            transition: all 0.2s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            animation: pulse 2s infinite;
+        }
+
+        .main-btn:active {
+            transform: scale(0.95);
+            box-shadow: 0 0 10px rgba(255, 255, 255, 0.2);
+        }
+
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.7); }
+            70% { box-shadow: 0 0 0 15px rgba(255, 255, 255, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(255, 255, 255, 0); }
+        }
+
+        /* --- Selection Menu (Bottom Sheet) --- */
+        .menu-panel {
+            position: fixed;
+            bottom: -100%;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.6);
+            backdrop-filter: blur(5px);
+            z-index: 20;
+            display: flex;
+            justify-content: center;
+            align-items: flex-end;
+            transition: bottom 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            visibility: hidden;
+        }
+
+        .menu-panel.active {
+            bottom: 0;
+            visibility: visible;
+        }
+
+        .menu-card {
+            background: var(--glass-bg);
+            width: 100%;
+            max-width: 400px;
+            border-top-left-radius: 25px;
+            border-top-right-radius: 25px;
+            padding: 30px;
+            box-shadow: var(--shadow);
+            text-align: left;
+            animation: slideUp 0.4s ease-out;
+            padding-bottom: 50px;
+        }
+
+        .menu-header {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            transition: background-color 0.3s;
+            margin-bottom: 25px;
         }
 
-        .accordion-btn:hover {
-            background-color: #f9f9f9;
+        .menu-header h3 {
+            margin: 0;
+            color: #333;
+            font-weight: 600;
         }
 
-        .accordion-btn.active {
-            color: var(--primary-color);
-        }
-
-        .accordion-btn::after {
-            content: '+';
-            font-size: 1.5rem;
-            font-weight: bold;
-            color: #888;
-        }
-
-        .accordion-btn.active::after {
-            content: '-';
-        }
-
-        .panel {
-            padding: 0 18px;
-            background-color: white;
-            max-height: 0;
-            overflow: hidden;
-            transition: max-height 0.3s ease-out;
+        .close-icon {
+            cursor: pointer;
+            font-size: 22px;
             color: #555;
+            padding: 10px;
         }
 
-        .panel p {
-            padding: 15px 0;
-        }
-
-        /* Contact Section */
-        .contact-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 20px;
-        }
-
-        .contact-card {
-            background: var(--bg-color);
-            padding: 30px;
-            text-align: center;
-            border-radius: var(--border-radius);
-            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
-            transition: transform 0.3s;
-        }
-
-        .contact-card:hover {
-            transform: translateY(-5px);
-        }
-
-        .icon {
-            font-size: 2rem;
+        /* Option Buttons */
+        .option-btn {
+            width: 100%;
+            padding: 16px;
             margin-bottom: 15px;
-            color: var(--primary-color);
-        }
-
-        .contact-btn {
-            display: inline-block;
-            margin-top: 15px;
-            padding: 10px 20px;
-            background-color: var(--primary-color);
+            border: none;
+            border-radius: 15px;
+            font-size: 16px;
+            font-weight: 500;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            transition: transform 0.1s;
             color: white;
-            text-decoration: none;
-            border-radius: 5px;
-            font-size: 0.9rem;
+            position: relative;
+            overflow: hidden;
         }
 
-        .contact-btn:hover {
-            background-color: #357abd;
+        .option-btn i { margin-right: 15px; font-size: 18px; }
+        
+        .option-btn:active { 
+            transform: scale(0.97); 
+            opacity: 0.9;
         }
 
-        /* Footer */
-        footer {
-            text-align: center;
-            padding: 20px;
-            color: #777;
-            font-size: 0.9rem;
-            margin-top: 40px;
+        .btn-red { background: linear-gradient(135deg, #ff416c, #ff4b2b); box-shadow: 0 4px 15px rgba(255, 75, 43, 0.3); }
+        .btn-orange { background: linear-gradient(135deg, #f12711, #f5af19); box-shadow: 0 4px 15px rgba(245, 175, 25, 0.3); }
+        /* নতুন নীল বাটনের স্টাইল */
+        .btn-blue { background: linear-gradient(135deg, #36D1DC, #5B86E5); box-shadow: 0 4px 15px rgba(91, 134, 229, 0.3); }
+
+        /* --- Form Modal --- */
+        .form-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 30;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(2px);
         }
 
-        /* Responsive */
-        @media (max-width: 600px) {
-            header h1 { font-size: 2rem; }
-            .accordion-btn { font-size: 1rem; }
+        .form-overlay.show {
+            opacity: 1;
+            visibility: visible;
         }
+
+        .form-card {
+            background: white;
+            padding: 30px 25px;
+            border-radius: 20px;
+            width: 85%;
+            max-width: 340px;
+            transform: scale(0.8);
+            transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+        }
+
+        .form-overlay.show .form-card {
+            transform: scale(1);
+        }
+
+        .input-group { margin-bottom: 18px; text-align: left;}
+        .input-group label { display: block; font-size: 13px; color: #444; margin-bottom: 8px; font-weight: 600; }
+        .input-group input {
+            width: 100%;
+            padding: 14px;
+            border: 2px solid #f0f0f0;
+            background: #f9f9f9;
+            border-radius: 10px;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+            font-size: 14px;
+            transition: all 0.3s;
+        }
+        .input-group input:focus { 
+            border-color: #764ba2; 
+            background: #fff;
+            outline: none; 
+        }
+
+        .action-buttons { display: flex; gap: 12px; margin-top: 25px; }
+        .btn-cancel { background: #edf2f7; color: #4a5568; flex: 1; padding: 12px; border: none; border-radius: 10px; cursor: pointer; font-weight: 600; }
+        .btn-submit { background: #764ba2; color: white; flex: 1; padding: 12px; border: none; border-radius: 10px; cursor: pointer; font-weight: 600; box-shadow: 0 4px 10px rgba(118, 75, 162, 0.3); }
+        
+        .btn-cancel:active, .btn-submit:active { transform: scale(0.96); }
+
     </style>
 </head>
 <body>
 
-    <header>
-        <h1>সাহায্য ও সহায়তা কেন্দ্র</h1>
-        <p>আপনার কি সাহায্য প্রয়োজন? আমরা এখানে আছি।</p>
-        <div class="search-container">
-            <input type="text" id="searchInput" class="search-input" placeholder="কীভাবে আমরা সাহায্য করতে পারি? (যেমন: পাসওয়ার্ড, পেমেন্ট)...">
-        </div>
-    </header>
+    <div class="container">
+        <button class="main-btn" onclick="toggleMenu()">
+            <i class="fas fa-headset"></i> Help & Support
+        </button>
+    </div>
 
-    <main class="container">
-        <div class="faq-section">
-            <h2 class="section-title">সাধারণ জিজ্ঞাসা (FAQ)</h2>
+    <div class="menu-panel" id="menuPanel" onclick="closeMenuOnOutsideClick(event)">
+        <div class="menu-card">
+            <div class="menu-header">
+                <h3>Select an Option</h3>
+                <i class="fas fa-times close-icon" onclick="toggleMenu()"></i>
+            </div>
             
-            <div id="faqList">
-                <div class="accordion-item">
-                    <button class="accordion-btn">আমি কীভাবে আমার পাসওয়ার্ড রিসেট করব?</button>
-                    <div class="panel">
-                        <p>লগইন পেজে যান এবং "পাসওয়ার্ড ভুলে গেছি" বা "Forgot Password" লিঙ্কে ক্লিক করুন। আপনার ইমেল দিলে আমরা একটি রিসেট লিঙ্ক পাঠাব।</p>
-                    </div>
-                </div>
+            <button class="option-btn btn-red" onclick="openForm('account')">
+                <i class="fas fa-user-times"></i> Delete Account
+            </button>
+            
+            <button class="option-btn btn-orange" onclick="openForm('data')">
+                <i class="fas fa-database"></i> Delete Data
+            </button>
 
-                <div class="accordion-item">
-                    <button class="accordion-btn">রিফান্ড পলিসি কি?</button>
-                    <div class="panel">
-                        <p>পণ্য কেনার ৭ দিনের মধ্যে আপনি রিফান্ডের জন্য আবেদন করতে পারেন যদি পণ্যটিতে কোনো ত্রুটি থাকে।</p>
-                    </div>
-                </div>
-
-                <div class="accordion-item">
-                    <button class="accordion-btn">আমি কীভাবে অর্ডার ট্র্যাক করব?</button>
-                    <div class="panel">
-                        <p>আপনার প্রোফাইলে যান এবং "My Orders" সেকশনে ক্লিক করুন। সেখানে আপনি প্রতিটি অর্ডারের বর্তমান অবস্থা দেখতে পাবেন।</p>
-                    </div>
-                </div>
-
-                <div class="accordion-item">
-                    <button class="accordion-btn">পেমেন্ট মেথড পরিবর্তন করা যাবে কি?</button>
-                    <div class="panel">
-                        <p>অর্ডার কনফার্ম করার আগে আপনি পেমেন্ট মেথড পরিবর্তন করতে পারবেন। অর্ডার প্লেস করার পর এটি পরিবর্তন করা সম্ভব নয়।</p>
-                    </div>
-                </div>
-            </div>
-            <p id="noResult" style="text-align:center; display:none; color:red; padding-top:20px;">দুঃখিত, কোনো ফলাফল পাওয়া যায়নি।</p>
+            <button class="option-btn btn-blue" onclick="openForm('problems')">
+                <i class="fas fa-exclamation-circle"></i> All Problems
+            </button>
         </div>
+    </div>
 
-        <h2 class="section-title">সরাসরি যোগাযোগ করুন</h2>
-        <div class="contact-grid">
-            <div class="contact-card">
-                <div class="icon">📧</div>
-                <h3>ইমেল সাপোর্ট</h3>
-                <p>আমাদের টিমের সাথে ইমেলের মাধ্যমে কথা বলুন।</p>
-                <a href="mailto:support@example.com" class="contact-btn">ইমেল পাঠান</a>
+    <div class="form-overlay" id="formModal">
+        <div class="form-card">
+            <h4 id="formTitle" style="margin-top:0; color:#2d3748; font-size: 18px;">Request Form</h4>
+            <p style="font-size:13px; color:#718096; margin-bottom:20px; line-height: 1.5;">Please provide your registered details to verify ownership.</p>
+            
+            <div class="input-group">
+                <label>Registered Email (Gmail)</label>
+                <input type="email" id="emailInput" placeholder="example@gmail.com">
             </div>
-            <div class="contact-card">
-                <div class="icon">📞</div>
-                <h3>ফোন সাপোর্ট</h3>
-                <p>সকাল ১০টা থেকে সন্ধ্যা ৬টা পর্যন্ত কল করুন।</p>
-                <a href="tel:+880123456789" class="contact-btn">কল করুন</a>
+            
+            <div class="input-group">
+                <label>Mobile Number</label>
+                <input type="tel" id="mobileInput" placeholder="+91 XXXXX XXXXX">
             </div>
-            <div class="contact-card">
-                <div class="icon">💬</div>
-                <h3>লাইভ চ্যাট</h3>
-                <p>তাৎক্ষণিক সমাধানের জন্য চ্যাট করুন।</p>
-                <a href="#" class="contact-btn">চ্যাট শুরু করুন</a>
+
+            <div class="action-buttons">
+                <button class="btn-cancel" onclick="closeForm()">Cancel</button>
+                <button class="btn-submit" onclick="sendEmail()">Send Request</button>
             </div>
         </div>
-    </main>
-
-    <footer>
-        &copy; ২০২৪ আপনার কোম্পানির নাম। সর্বস্বত্ব সংরক্ষিত।
-    </footer>
+    </div>
 
     <script>
-        /* --- JavaScript Logic --- */
+        let currentRequestType = '';
 
-        // Accordion Functionality
-        const acc = document.getElementsByClassName("accordion-btn");
-        
-        for (let i = 0; i < acc.length; i++) {
-            acc[i].addEventListener("click", function() {
-                // Toggle active class
-                this.classList.toggle("active");
-
-                // Toggle panel visibility with smooth animation
-                const panel = this.nextElementSibling;
-                if (panel.style.maxHeight) {
-                    panel.style.maxHeight = null;
-                } else {
-                    panel.style.maxHeight = panel.scrollHeight + "px";
-                }
-            });
+        function toggleMenu() {
+            const panel = document.getElementById('menuPanel');
+            panel.classList.toggle('active');
         }
 
-        // Search Functionality
-        const searchInput = document.getElementById('searchInput');
-        const faqList = document.getElementById('faqList');
-        const faqItems = document.getElementsByClassName('accordion-item');
-        const noResult = document.getElementById('noResult');
-
-        searchInput.addEventListener('keyup', function() {
-            const filter = searchInput.value.toLowerCase();
-            let hasVisibleItems = false;
-
-            for (let i = 0; i < faqItems.length; i++) {
-                const button = faqItems[i].getElementsByTagName("button")[0];
-                const textValue = button.textContent || button.innerText;
-
-                if (textValue.toLowerCase().indexOf(filter) > -1) {
-                    faqItems[i].style.display = "";
-                    hasVisibleItems = true;
-                } else {
-                    faqItems[i].style.display = "none";
-                }
+        function closeMenuOnOutsideClick(e) {
+            if(e.target.id === 'menuPanel') {
+                toggleMenu();
             }
+        }
 
-            // Show/Hide 'No Result' message
-            if (hasVisibleItems) {
-                noResult.style.display = "none";
+        function openForm(type) {
+            currentRequestType = type;
+            document.getElementById('formModal').classList.add('show');
+            
+            const title = document.getElementById('formTitle');
+            
+            // টাইটেল পরিবর্তন লজিক আপডেট
+            if(type === 'account') {
+                title.innerText = "Delete Account";
+            } else if(type === 'data') {
+                title.innerText = "Delete Data";
             } else {
-                noResult.style.display = "block";
+                title.innerText = "All Problems";
             }
-        });
-    </script>
+            
+            document.getElementById('menuPanel').classList.remove('active');
+        }
 
+        function closeForm() {
+            document.getElementById('formModal').classList.remove('show');
+            document.getElementById('emailInput').value = '';
+            document.getElementById('mobileInput').value = '';
+        }
+
+        function sendEmail() {
+            const email = document.getElementById('emailInput').value;
+            const mobile = document.getElementById('mobileInput').value;
+
+            if(!email || !mobile) {
+                alert("Please fill in both Email and Mobile Number.");
+                return;
+            }
+
+            const targetEmail = "uscontact361@gmail.com";
+            let subject = "";
+            let bodyContent = "";
+
+            // ইমেইল লজিক আপডেট
+            if(currentRequestType === 'account') {
+                subject = "URGENT: Account Deletion Request";
+                bodyContent = "I request to PERMANENTLY DELETE my account.";
+            } else if (currentRequestType === 'data') {
+                subject = "Request: Data Deletion";
+                bodyContent = "I request to WIPE all my personal data.";
+            } else {
+                // সব প্রবলেম এর জন্য
+                subject = "Report: All Problems";
+                bodyContent = "I am facing some issues. Here are my details.";
+            }
+
+            const finalBody = `Hello Admin,%0D%0A%0D%0A${bodyContent}%0D%0A%0D%0A--- USER DETAILS ---%0D%0AEmail: ${email}%0D%0AMobile: ${mobile}%0D%0A--------------------%0D%0A%0D%0APlease proceed immediately.`;
+
+            window.location.href = `mailto:${targetEmail}?subject=${subject}&body=${finalBody}`;
+            closeForm();
+        }
+    </script>
 </body>
 </html>
